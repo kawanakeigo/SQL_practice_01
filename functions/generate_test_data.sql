@@ -15,19 +15,15 @@ BEGIN
         test_date := start_date
             + (random() * (end_date - start_date)) * INTERVAL '1 day'
             + (random() * INTERVAL '24 hours');
-
         INSERT INTO orders (order_datetime)
         VALUES (test_date)
         RETURNING order_id INTO test_order_id;
-
         SELECT product_id
         INTO test_product
         FROM products
         ORDER BY random()
         LIMIT 1;
-
         test_quantity := floor(random() * 10 + 1);
-
         INSERT INTO order_details (order_id, product_id, quantity)
         VALUES (test_order_id, test_product, test_quantity);
     END LOOP;
